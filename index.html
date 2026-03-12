@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+<title>Gamified Smart Shop</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+header{
+background:#111;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header input{
+padding:8px;
+border-radius:5px;
+border:none;
+}
+
+.top{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.cart{
+background:#ff6600;
+padding:6px 12px;
+border-radius:5px;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+padding:30px;
+justify-content:center;
+}
+
+.product{
+background:white;
+width:200px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.product img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+button{
+padding:8px 15px;
+border:none;
+background:#ff6600;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-top:8px;
+}
+
+.spinbox{
+text-align:center;
+margin-top:20px;
+}
+
+#wheel{
+font-size:60px;
+transition:transform 3s;
+}
+
+.loginbox{
+text-align:center;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>Smart Shop 🛍</h2>
+
+<div class="top">
+
+<input type="text" id="search" placeholder="Search..." onkeyup="searchProduct()">
+
+<div>⭐ Points: <span id="points">0</span></div>
+
+<div>🏆 Level: <span id="level">Bronze</span></div>
+
+<div class="cart">🛒 Cart: <span id="cart">0</span></div>
+
+</div>
+
+</header>
+
+<div class="loginbox">
+
+<h3>User Login</h3>
+
+<input type="text" id="username" placeholder="Enter name">
+
+<button onclick="login()">Login</button>
+
+<p id="welcome"></p>
+
+</div>
+
+<div class="spinbox">
+
+<h3>Daily Reward Spin 🎡</h3>
+
+<div id="wheel">🎡</div>
+
+<button onclick="spin()">Spin</button>
+
+<p id="reward"></p>
+
+</div>
+
+<div class="products" id="products"></div>
+
+<script>
+
+let points=0
+let cart=0
+
+let products=[]
+
+for(let i=1;i<=50;i++){
+
+products.push({
+name:"Product "+i,
+img:"https://picsum.photos/200?random="+i
+})
+
+}
+
+function displayProducts(list){
+
+let container=document.getElementById("products")
+
+container.innerHTML=""
+
+list.forEach(p=>{
+
+container.innerHTML+=`
+
+<div class="product">
+
+<img src="${p.img}">
+
+<h3>${p.name}</h3>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+`
+
+})
+
+}
+
+displayProducts(products)
+
+function searchProduct(){
+
+let input=document.getElementById("search").value.toLowerCase()
+
+let filtered=products.filter(p=>p.name.toLowerCase().includes(input))
+
+displayProducts(filtered)
+
+}
+
+function addCart(){
+
+cart++
+
+points+=10
+
+updateLevel()
+
+document.getElementById("cart").innerText=cart
+document.getElementById("points").innerText=points
+
+}
+
+function updateLevel(){
+
+let level="Bronze"
+
+if(points>=100) level="Silver"
+if(points>=200) level="Gold"
+
+document.getElementById("level").innerText=level
+
+}
+
+function spin(){
+
+let wheel=document.getElementById("wheel")
+
+let rewardText=document.getElementById("reward")
+
+let deg=Math.floor(Math.random()*3600)
+
+wheel.style.transform="rotate("+deg+"deg)"
+
+let rewards=["10 Points","20 Points","5% Discount","50 Points"]
+
+let win=rewards[Math.floor(Math.random()*rewards.length)]
+
+rewardText.innerText="You won "+win
+
+if(win.includes("Points")){
+
+let value=parseInt(win)
+
+points+=value
+
+document.getElementById("points").innerText=points
+
+updateLevel()
+
+}
+
+}
+
+function login(){
+
+let name=document.getElementById("username").value
+
+document.getElementById("welcome").innerText="Welcome "+name+" 👋"
+
+}
+
+</script>
+
+</body>
+</html>
